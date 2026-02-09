@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Chocolate Day ❤️</title>
+
+<!-- CSS -->
+<style>
+:root{
+  --bg1:#2b0f0f;
+  --bg2:#5a1a1a;
+  --accent:#ff8fa3;
+  --text:#fff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:var(--text);
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  color:var(--accent);
+  animation:float 6s linear forwards;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Card */
+.card{
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+  padding:35px 30px;
+  border-radius:22px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  box-shadow:0 0 35px rgba(255,143,163,0.45);
+  animation:fadeIn 1.4s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.85);}
+  to{opacity:1;transform:scale(1);}
+}
+
+h1{
+  font-size:2.1rem;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.choco{
+  font-size:64px;
+  margin:12px 0;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.6;
+  margin-top:8px;
+}
+
+/* Button */
+button{
+  margin-top:22px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  background:var(--accent);
+  color:#000;
+  font-weight:600;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+  background:#ff5f7d;
+}
+
+/* Hidden message */
+.secret{
+  display:none;
+  margin-top:18px;
+  font-size:1.1rem;
+  color:#ffd6dd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Chocolate Day ❤️</h1>
+  <div class="choco">🍫</div>
+
+  <p>
+    Just like chocolate,<br />
+    you make my life sweeter every single day 💕<br /><br />
+    This Chocolate Day,<br />
+    I just want to say —<br />
+    **You are my favorite sweetness** 😘
+  </p>
+
+  <button onclick="showLove()">Tap for My Heart 💝</button>
+
+  <div class="secret" id="secretMsg">
+    I don’t need chocolates…<br />
+    **Because I already have YOU** ❤️🥰
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+function showLove(){
+  document.getElementById("secretMsg").style.display="block";
+
+  // burst of hearts
+  for(let i=0;i<25;i++){
+    createHeart();
+  }
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+
+// continuous hearts
+setInterval(createHeart,600);
+</script>
+
+</body>
+</html>
